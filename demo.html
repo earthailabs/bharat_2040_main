@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Health Guru | Member demo (sample data)</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="h">HEALTH</span> <span class="g">GURU</span></a>
+    <a class="btn small ghost" href="index.html">Back to site</a>
+  </div>
+</header>
+
+<div class="sample-banner">Demo with sample data. Sunita Devi is not a real member, and these numbers are not a promised result.</div>
+
+<main class="wrap dash">
+
+  <div class="hello">
+    <div>
+      <p class="muted small">Friday, 4 December 2026</p>
+      <h1>Namaste, Sunita ji</h1>
+      <p class="muted">Type 2 diabetes and high BP · Member since March 2026 · Charkhi Dadri centre</p>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k-label">HbA1c</span><span class="k-val">7.4%</span><span class="k-sub good">down from 8.6% in March</span></div>
+    <div class="kpi"><span class="k-label">Fasting sugar, 7-day average</span><span class="k-val">128</span><span class="k-sub">mg/dL · target 80 to 130</span></div>
+    <div class="kpi"><span class="k-label">BP this week</span><span class="k-val">134/84</span><span class="k-sub">target below 130/80</span></div>
+    <div class="kpi"><span class="k-label">Weight</span><span class="k-val">70.5 kg</span><span class="k-sub good">down 3.5 kg since March</span></div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="today" aria-selected="true">Today's plan</button>
+    <button role="tab" data-tab="readings">Readings</button>
+    <button role="tab" data-tab="agent">AI agent</button>
+    <button role="tab" data-tab="care">Care manager</button>
+    <button role="tab" data-tab="groups">Group sessions</button>
+  </nav>
+
+  <section class="panel" id="today" role="tabpanel">
+    <div class="panel-grid">
+      <div class="card">
+        <div class="row-between"><h2>Today's plan</h2><span class="tag" id="done-count">0 of 0 done</span></div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <ul class="checklist" id="checklist"></ul>
+        <p class="small muted" style="margin-top:12px">Plan updated 28 Nov. Reviewed and signed by Dr. A. Sharma (sample doctor).</p>
+      </div>
+      <div class="card">
+        <h2>Today's food</h2>
+        <p class="muted small">Built on what your family cooks at home.</p>
+        <ul class="meals">
+          <li><b>Breakfast</b><span>1 besan chilla with curd, tea without sugar</span></li>
+          <li><b>Lunch</b><span>2 bajra or multigrain roti, dal, lauki sabzi, salad, chaas</span></li>
+          <li><b>Evening</b><span>Roasted chana, a handful</span></li>
+          <li><b>Dinner</b><span>1 roti, palak paneer, salad. Eat by 8 PM.</span></li>
+        </ul>
+        <div class="note small" style="margin-top:14px">This week's change: rice only at lunch on Sunday, half a katori.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="readings" role="tabpanel" hidden>
+    <div class="panel-grid">
+      <div class="card chart-card"><h2>HbA1c</h2><p class="muted small">Tested at the centre every 3 months · target below 7%</p><div class="chart" id="c-hba1c"></div></div>
+      <div class="card chart-card">
+        <div class="row-between"><h2>Fasting sugar</h2>
+          <div class="seg" id="sugar-range"><button data-days="7">7 days</button><button data-days="30" aria-pressed="true">30 days</button></div>
+        </div>
+        <p class="muted small">mg/dL, from her home glucometer · target 80 to 130</p><div class="chart" id="c-sugar"></div>
+      </div>
+      <div class="card chart-card"><h2>Blood pressure</h2><p class="muted small">Weekly reading at the centre · upper and lower number</p><div class="chart" id="c-bp"></div></div>
+      <div class="card chart-card"><h2>Weight</h2><p class="muted small">kg, monthly at the centre</p><div class="chart" id="c-weight"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="agent" role="tabpanel" hidden>
+    <div class="card chat-card">
+      <div class="row-between"><h2>Your AI health agent</h2><span class="tag orange">Mock chat</span></div>
+      <p class="muted small">It knows your readings, reports and plan. It suggests changes; a doctor reviews every plan before it reaches you. In an emergency, call 108.</p>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="suggest" id="suggest"></div>
+      <form class="chat-input" id="chat-form">
+        <label for="chat-text" class="sr">Type your question</label>
+        <input id="chat-text" type="text" placeholder="Type a question, e.g. can I eat rice?" autocomplete="off">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel" id="care" role="tabpanel" hidden>
+    <div class="panel-grid">
+      <div class="card tint">
+        <p class="eyebrow">Next call</p>
+        <h2>Wednesday, 9 December, 6:30 PM</h2>
+        <p>Neha, your care manager, will call on 98xxxxxx21.</p>
+        <p class="muted small" style="margin-top:8px">She will ask about: morning walk, evening sugar readings, the new BP medicine timing.</p>
+        <div class="hero-cta" style="margin-top:16px">
+          <button class="btn" id="resched">Ask for another time</button>
+        </div>
+        <p class="small" id="resched-msg" style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <h2>Past calls</h2>
+        <ul class="calls" id="calls"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="groups" role="tabpanel" hidden>
+    <div class="panel-grid">
+      <div class="card">
+        <div class="row-between"><h2>December 2026</h2><span class="tag">Community hall</span></div>
+        <div class="legend"><span><i class="dot d-dia"></i>Diabetes group</span><span><i class="dot d-bp"></i>BP group</span><span><i class="dot d-all"></i>All members</span></div>
+        <div class="cal" id="cal"></div>
+        <p class="small muted">Centre closed on Sundays.</p>
+      </div>
+      <div class="card" id="session-detail"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><p class="small">Health Guru member demo, version 1. All names, numbers and dates are sample data. Health Guru does not replace treatment from your doctor.</p></div>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>
