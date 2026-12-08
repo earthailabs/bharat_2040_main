@@ -14,6 +14,7 @@ Upload the following paths from the repository root to **`bharat2040-main-migrat
 - `index.html`, `styles.css`, `app.js`
 - `demo.html`, `demo.js`, `demo.css`, `demo-base.css`
 - `assets/` (all images)
+- `_redirects` (short links such as `/health-guru-slides` → deck PDF)
 - `functions/api/register.js` (Pages Function for the waitlist form)
 
 **Waitlist backend:** The form POSTs to `/api/register`. On Cloudflare Pages, bind a KV namespace named **`REGISTRATIONS`**. If KV is not bound, the function returns 503 and the site shows the call-us fallback (by design).
@@ -31,12 +32,14 @@ python3 server.py
 
 **Wrangler Pages (CLI alternative):**
 
+Run `wrangler pages deploy` **from inside the upload folder** (repo root), not from a parent path, so `functions/` is bundled as Pages Functions:
+
 ```bash
 cd /path/to/bharat_2040_main
 npx wrangler pages deploy . --project-name=bharat2040-main-migration --branch=main
 ```
 
-Exclude `site/`, `DEPLOY.md`, `server.py`, and `.git` from the upload bundle if you deploy manually.
+Exclude `site/`, `DEPLOY.md`, `server.py`, and `.git` from the upload bundle if you deploy manually. Always include **`_redirects`** in the Pages upload (dashboard drag-and-drop or the deploy directory above).
 
 ## 2. Health Guru worker (`/health-guru/*`)
 
@@ -55,10 +58,10 @@ This uses `site/wrangler.jsonc`:
 
 After deploy, check:
 
-- `https://bharat2040.com/health-guru/slides/` (8-slide deck viewer + PDF download)
+- `https://bharat2040.com/health-guru/slides/` (and `/health-guru-slides` on Pages) **302 to the deck PDF**, which opens in the browser PDF viewer (`Content-Disposition: inline` via `site/public/_headers`). The HTML slide viewer (`index.html` with Download / Back buttons) is **not** served at those URLs anymore.
 - `https://bharat2040.com/health-guru/` (hub links)
 
-**Slides assets** live under `site/public/health-guru/slides/` (`slide_1.png` … `slide_8.png`, `Health_Guru_Deck_8_Slides.pdf`, `index.html`).
+**Slides asset on the worker:** `site/public/health-guru/slides/Health_Guru_Deck_8_Slides.pdf`, plus `site/public/_redirects` and the PDF header block in `site/public/_headers`. PNGs and `index.html` remain in the repo for reference but public slide URLs redirect to the PDF.
 
 ## 3. Verify untouched paths
 
