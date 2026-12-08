@@ -229,7 +229,7 @@
       <p class="eyebrow">${TYPES[type].name}</p>
       <h2>${topic}</h2>
       <p style="margin-top:6px"><b>${day}, ${time}</b></p>
-      <p class="muted">Community hall, Charkhi Dadri centre. About 60 minutes. Led by the centre nurse.</p>
+      <p class="muted">Community hall, Jhajjar centre. About 60 minutes. Led by the centre nurse.</p>
       <p style="margin-top:12px">${mine ? 'You are in this group. Your seat is booked.' : 'This is the BP group. You can join as a guest.'}</p>
       <button class="btn" style="margin-top:14px" id="rsvp">${mine ? 'I will come' : 'Join as guest'}</button>
       <p class="small" id="rsvp-msg" style="margin-top:10px"></p>`;
