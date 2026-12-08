@@ -1,0 +1,16 @@
+{
+  "name": "health-guru-site",
+  "account_id": "e992a236ebb507e0ad9c8fe3b0f5222a",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Health Guru pages only. Never touch root, /platform*, or /ai-business-karo/*.
+  "routes": [
+    { "pattern": "bharat2040.com/health-guru/*", "zone_name": "bharat2040.com" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
