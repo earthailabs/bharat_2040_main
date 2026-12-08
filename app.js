@@ -25,6 +25,8 @@
         body: JSON.stringify(entry),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const saved = await res.json();
+      if (saved.ok !== true) throw new Error('not saved');
       document.getElementById('ok-name').textContent = name;
       form.hidden = true;
       ok.classList.add('show');
