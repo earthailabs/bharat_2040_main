@@ -14,7 +14,7 @@ Upload the following paths from the repository root to **`bharat2040-main-migrat
 - `index.html`, `styles.css`, `app.js`
 - `demo.html`, `demo.js`, `demo.css`, `demo-base.css`
 - `assets/` (all images)
-- `_redirects` (short links such as `/health-guru-slides` → deck PDF)
+- `_redirects` (short links such as `/health-guru-slides` → `/health-guru/slides/`)
 - `functions/api/register.js` (Pages Function for the waitlist form)
 
 **Waitlist backend:** The form POSTs to `/api/register`. On Cloudflare Pages, bind a KV namespace named **`REGISTRATIONS`**. If KV is not bound, the function returns 503 and the site shows the call-us fallback (by design).
